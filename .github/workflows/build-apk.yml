@@ -25,11 +25,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK Platforms
-        run: |
-          echo "Installing Android SDK platforms..."
-          $ANDROID_SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager "platform-tools" "platforms;34" "build-tools;34.0.0"
+        with:
+          cmdline-tools: "latest"
+          packages: "platform-tools platforms;34 build-tools;34.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
