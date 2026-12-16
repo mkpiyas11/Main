@@ -27,6 +27,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           api-level: "34"
+          platform-tools: true
+          build-tools: "34.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
