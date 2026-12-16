@@ -33,9 +33,6 @@ android {
 
 chaquopy {
     defaultConfig {
-        version "17.2.0"
-    }
-    python {
         version "3.11"
         pip {
             install "aiohttp>=3.9.0"
