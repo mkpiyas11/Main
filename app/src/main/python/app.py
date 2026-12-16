@@ -274,7 +274,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "FAHIM")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "YASIN•2027")
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -371,15 +371,15 @@ def print_success(text: str):
 
 
 def print_error(text: str):
-    print_colored(f"[PIYASBOT ERR] {text}", Colors.RED)
+    print_colored(f"[YASIN_ ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[PIYASBOT WARN] {text}", Colors.YELLOW)
+    print_colored(f"[YASIN_ WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[PIYASBOT INFO] {text}", Colors.CYAN)
+    print_colored(f"[YASIN_ INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -419,7 +419,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [PIYASBOT-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [YASIN_-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -686,8 +686,8 @@ def _ensure_user(users: dict, session: dict) -> dict:
 def load_coupons() -> dict:
     if not os.path.exists(COUPONS_FILE):
         default_coupons = {
-            "PIYASBOT-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-            "PIYASBOT-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+            "YASIN_-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+            "YASIN_-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
         }
         save_coupons(default_coupons)
         return default_coupons
@@ -2070,7 +2070,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                                 "uid": str(uid),
                                 "password": password or str(acc.get("password")),
                                 "account_id": str(acc.get("account_id") or uid),
-                                "nickname": acc.get("name") or f"PIYASBOT_{str(uid)[-4:]}",
+                                "nickname": acc.get("name") or f"PIYAS_{str(uid)[-4:]}",
                                 "region": (region_override or acc.get("region") or region).upper(),
                                 "level": int(acc.get("level", 2) or 2),
                                 "exp": int(acc.get("exp", 48) or 48),
@@ -2178,7 +2178,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                     return v["data"]
                 return v if v is not None else d
 
-            nickname = _gf(4) or f"PIYASBOT_{str(uid)[-4:]}"
+            nickname = _gf(4) or f"PIYAS_{str(uid)[-4:]}"
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
@@ -2229,7 +2229,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
 
     bot_state.register_account(
         uid=uid_str,
-        nickname=account_data.get("nickname", f"PIYASBOT_{uid_str[-4:]}"),
+        nickname=account_data.get("nickname", f"PIYAS_{uid_str[-4:]}"),
         region=region,
         level=account_data.get("level", 1),
         exp=account_data.get("exp", 0),
@@ -2610,7 +2610,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "PIYASBOT", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "YASIN_", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -2641,7 +2641,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
         bot_state.log(s, "info")
 
     try:
-        _prog(f"[PIYASBOT GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[YASIN_ GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         bot_state.create_meta["step"] = 2
         bot_state.create_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2652,7 +2652,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="PIYASBOT",
+                prefix="PIYAS_",
                 active_mode=True,
                 callback=_prog
             )
@@ -2713,7 +2713,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"PIYASBOT_{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"YASIN__{uid_s[-4:]}"),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -2746,7 +2746,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"PIYASBOT_{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"YASIN__{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -2766,7 +2766,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             _prog(f"   [OK] Bot worker {i+1}/{len(accounts)} active (UID: {a['uid']})")
 
         bot_state.create_meta["stage_text"] = f"Group ready · {len(accounts)}/{count} bots live!"
-        _prog(f"[READY] All {len(accounts)} PIYASBOT BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {len(accounts)} YASIN_ BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2791,7 +2791,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PIYASBOT GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>YASIN_ GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2799,7 +2799,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PIYASBOT GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>PIYASBOT LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_image_config(request):
@@ -2825,7 +2825,7 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>PIYASBOT GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>PIYASBOT ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
@@ -2997,8 +2997,8 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "PIYASBOT"))
-        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} PIYASBOT bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "YASIN_"))
+        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} YASIN_ bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -3213,7 +3213,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "PIYASBOT", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "YASIN_", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True})
 
 
@@ -3287,7 +3287,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or f"PIYASBOT_{auid[-4:]}",
+                "nickname": live.get("nickname") or a.get("nickname") or f"YASIN__{auid[-4:]}",
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -3537,7 +3537,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or a.get("jwt_token") or a.get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or f"PIYASBOT_{auth_uid[-4:]}"
+            nickname = acc_info.get("nickname") or a.get("nickname") or f"YASIN__{auth_uid[-4:]}"
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -3977,7 +3977,7 @@ async def api_admin_create_coupon(request):
     codes = []
     now_t = time.time()
     for _ in range(count):
-        code = "PIYASBOT-" + secrets.token_hex(4).upper()
+        code = "YASIN_-" + secrets.token_hex(4).upper()
         coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
         codes.append(code)
     save_coupons(coupons)
@@ -4239,81 +4239,6 @@ async def api_admin_history(request):
     return aiohttp.web.json_response({"ok": True, "history": rows[:500]})
 
 
-
-# ==================== LOGO / ASSET SERVING ====================
-_IMG_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".ico")
-_ASSET_DIRS = [
-    ASSETS_DIR,
-    os.path.join(CURRENT_DIR, "static", "assets"),
-    os.path.join(CURRENT_DIR, "static"),
-    CURRENT_DIR,
-]
-_FALLBACK_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0" stop-color="#152447"/><stop offset="1" stop-color="#3381ff"/></linearGradient></defs>'
-    '<rect width="100" height="100" rx="22" fill="url(#g)"/>'
-    '<text x="50" y="62" font-family="Arial,sans-serif" font-size="40" font-weight="700" '
-    'fill="#fff" text-anchor="middle">F</text></svg>'
-)
-
-
-def _find_logo_file():
-    """Logo file khuje ber kore: age *_logo.*, na pele assets-er jekono chobi."""
-    for d in _ASSET_DIRS:
-        if not os.path.isdir(d):
-            continue
-        try:
-            names = sorted(os.listdir(d))
-        except OSError:
-            continue
-        for n in names:
-            if "logo" in n.lower() and n.lower().endswith(_IMG_EXT):
-                return os.path.join(d, n)
-    for d in _ASSET_DIRS[:2]:
-        if os.path.isdir(d):
-            for n in sorted(os.listdir(d)):
-                if n.lower().endswith(_IMG_EXT):
-                    return os.path.join(d, n)
-    return None
-
-
-def _file_response(fp):
-    import mimetypes
-    ctype = mimetypes.guess_type(fp)[0] or "application/octet-stream"
-    with open(fp, "rb") as f:
-        data = f.read()
-    return aiohttp.web.Response(body=data, content_type=ctype,
-                                headers={"Cache-Control": "public, max-age=3600"})
-
-
-async def serve_logo(request):
-    fp = _find_logo_file()
-    if fp:
-        return _file_response(fp)
-    return aiohttp.web.Response(text=_FALLBACK_SVG, content_type="image/svg+xml",
-                                headers={"Cache-Control": "no-cache"})
-
-
-async def serve_asset(request):
-    name = os.path.basename(request.match_info.get("name", "").replace("\\", "/"))
-    if name:
-        for d in _ASSET_DIRS[:3]:
-            fp = os.path.join(d, name)
-            if os.path.isfile(fp):
-                return _file_response(fp)
-        # case-insensitive / space-underscore-insensitive match
-        key = name.lower().replace(" ", "").replace("_", "")
-        for d in _ASSET_DIRS[:3]:
-            if os.path.isdir(d):
-                for n in os.listdir(d):
-                    if n.lower().replace(" ", "").replace("_", "") == key and os.path.isfile(os.path.join(d, n)):
-                        return _file_response(os.path.join(d, n))
-        # kono chobir naam mille na → logo dekhao (vanga icon na)
-        if name.lower().endswith(_IMG_EXT):
-            return await serve_logo(request)
-    return aiohttp.web.Response(status=404, text="not found")
-
 # ==================== WEB APPLICATION INITIALIZATION ====================
 def create_web_app() -> aiohttp.web.Application:
     app = aiohttp.web.Application()
@@ -4328,12 +4253,9 @@ def create_web_app() -> aiohttp.web.Application:
     for _n in ("images.json", "images.txt", "image.json", "image.txt"):
         app.router.add_get("/" + _n, serve_image_config)
 
-    # Logo / assets (robust: kono folder-e file na thakleo logo kokhono vanga dekhabe na)
-    app.router.add_get("/logo", serve_logo)
-    app.router.add_get("/logo.jpg", serve_logo)
-    app.router.add_get("/favicon.ico", serve_logo)
-    app.router.add_get("/assets/{name:.*}", serve_asset)
-    app.router.add_get("/static/{name:.*}", serve_asset)
+    # Static assets
+    if os.path.exists(ASSETS_DIR):
+        app.router.add_static("/assets/", ASSETS_DIR, name="assets")
 
     # REST APIs
     app.router.add_get("/api/ping", api_ping)
@@ -4393,7 +4315,7 @@ def create_web_app() -> aiohttp.web.Application:
 async def main():
     print_colored("========================================================", Colors.MAGENTA)
     print_colored("          J X E   B R   R A N K   G L O R Y             ", Colors.MAGENTA)
-    print_colored("        Modern Web System - Free Fire Automation        ", Colors.CYAN)
+    print_colored("        Modern Web System - Free Fire AuYASINation        ", Colors.CYAN)
     print_colored("========================================================", Colors.MAGENTA)
 
     app = create_web_app()
@@ -4402,7 +4324,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"PIYASBOT BR Rank Glory Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"PIYASBOT Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
@@ -4441,7 +4363,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"PIYASBOT_{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"YASIN__{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
