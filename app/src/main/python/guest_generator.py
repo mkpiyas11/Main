@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  PIYASBOT BR RANK GLORY — Guest Generator (Ultra-Fast Parallel + MXL Core)
+#  TOM_ BR RANK GLORY — Guest Generator (Ultra-Fast Parallel + MXL Core)
 #  Drop-in replacement for guest_generator.py
 #  Public API:
 #      - AccountGenerator.generate_batch(...)
@@ -123,7 +123,7 @@ LOGIN_RETRY_WAIT   = 0.28
 REGION_RETRY_WAIT  = 0.5
 
 CONFIG = {
-    "nick_prefix":      "PIYASBOT",
+    "nick_prefix":      "PIYAS_",
     "nick_max_len":     12,
     "rarity_threshold": 4,
 }
@@ -268,7 +268,7 @@ def gen_password():
 
 
 def gen_nickname():
-    """Free Fire nickname: PIYASBOT followed by four random superscript digits."""
+    """Free Fire nickname: PIYAS_ followed by four random superscript digits."""
     superscript = {
         '0': '\u2070', '1': '\u00b9', '2': '\u00b2', '3': '\u00b3',
         '4': '\u2074', '5': '\u2075', '6': '\u2076', '7': '\u2077',
@@ -276,7 +276,7 @@ def gen_nickname():
     }
     digits = ''.join(random.choice(string.digits) for _ in range(4))
     suffix = ''.join(superscript[d] for d in digits)
-    return ('PIYASBOT' + suffix).encode('utf-8')
+    return ('PIYAS_' + suffix).encode('utf-8')
 
 
 def pick_unique_ips(region_upper, count):
@@ -808,13 +808,13 @@ class AccountGenerator:
     """
     Ultra-fast parallel generator.
     All `count` accounts are generated simultaneously via ThreadPoolExecutor.
-    Failed slots keep auto-retrying until all `count` accounts succeed (with safety limits).
+    Failed slots auto-retry until all `count` succeed (or give up after retries).
     """
 
     @staticmethod
-    def generate_batch(count=4, region="BD", prefix="PIYASBOT",
+    def generate_batch(count=4, region="BD", prefix="PIYAS_",
                        active_mode=True, callback=None):
-        CONFIG["nick_prefix"] = (prefix or "PIYASBOT")[:8]
+        CONFIG["nick_prefix"] = (prefix or "PIYAS_")[:8]
         region_str = str(region or "BD").upper()
         is_ghost = (region_str == "GHOST")
         if is_ghost:
@@ -863,28 +863,14 @@ class AccountGenerator:
                 else:
                     _cb(f"[GEN] Account {idx+1}/{count} failed — will retry")
 
-        # Keep retrying until all accounts succeed (or safety limit hit)
+        # Retry wave — anything that's still None
         missing = [i for i, a in enumerate(accounts) if a is None]
         retry_round = 0
-        MAX_BATCH_ROUNDS = 50          # safety: prevent infinite hang
-        MAX_TOTAL_SECONDS = 180        # safety: 3 minutes hard stop
-
-        while missing and retry_round < MAX_BATCH_ROUNDS:
-            if time.time() - t_start > MAX_TOTAL_SECONDS:
-                _cb(f"[GEN] Safety timeout reached ({MAX_TOTAL_SECONDS}s). Stopping retries.")
-                break
-
+        while missing and retry_round < 3:
             retry_round += 1
-            _cb(f"[GEN] Retry round {retry_round}: {len(missing)} account(s) still needed...")
-            time.sleep(0.5 + min(retry_round * 0.15, 2.0))  # gentle backoff
-
-            # refresh IPs for remaining slots occasionally
-            if retry_round % 3 == 0:
-                new_ips = pick_unique_ips(region_str, len(missing))
-                for j, idx in enumerate(missing):
-                    ips[idx] = new_ips[j]
-
-            with ThreadPoolExecutor(max_workers=max(1, len(missing))) as ex:
+            _cb(f"[GEN] Retry round {retry_round}: {len(missing)} account(s) left...")
+            time.sleep(0.4)
+            with ThreadPoolExecutor(max_workers=len(missing)) as ex:
                 futures = {ex.submit(_do_slot, i): i for i in missing}
                 for fut in as_completed(futures):
                     try:
@@ -901,12 +887,8 @@ class AccountGenerator:
         final_accounts = [a for a in accounts if a is not None]
         elapsed = time.time() - t_start
 
-        if len(final_accounts) >= count:
-            _cb(f"[GEN] Batch complete: {len(final_accounts)}/{count} generated "
-                f"in {elapsed:.1f}s (all success)")
-        else:
-            _cb(f"[GEN] Batch finished with partial success: {len(final_accounts)}/{count} "
-                f"generated in {elapsed:.1f}s after {retry_round} rounds")
+        _cb(f"[GEN] Batch complete: {len(final_accounts)}/{count} generated "
+            f"in {elapsed:.1f}s")
 
         return final_accounts
 
